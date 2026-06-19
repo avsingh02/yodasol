@@ -1,0 +1,694 @@
+import { useEffect, useRef, useState, useCallback, useId } from 'react';
+import {
+  ArrowRight,
+  Dna,
+  Network,
+  LayoutDashboard,
+  Code2,
+  BarChart3,
+  ServerCog,
+  Cpu,
+  Database,
+  Workflow,
+  Handshake,
+  FlaskConical,
+  Briefcase,
+  GitBranch,
+  Mail,
+  User,
+  Building2,
+  MessageSquare,
+  ExternalLink,
+  CheckCircle2,
+} from 'lucide-react';
+
+// ---------- Logo: interlocked S-over-Y monogram ----------
+function LogoMark({ className = 'h-8 w-8', strokeColor = '#0f172a', bgColor = '#ffffff' }) {
+  const uid = useId();
+  const gradId = `yodasol-bg-${uid}`;
+  const maskId = `yodasol-ymask-${uid}`;
+  const yPath = 'M50 138 L50 86 L16 42 M50 86 L84 42';
+  const sPath = 'M80 26 C 50 16, 24 30, 30 50 C 36 70, 70 64, 74 84 C 77 102, 50 112, 20 100';
+
+  return (
+    <svg viewBox="0 0 100 150" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#06b6d4" />
+          <stop offset="1" stopColor="#7c3aed" />
+        </linearGradient>
+        <clipPath id={maskId}>
+          <path d={yPath} stroke="#000" strokeWidth="11" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        </clipPath>
+      </defs>
+      <path d={yPath} fill="none" stroke={strokeColor} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={sPath} fill="none" stroke={`url(#${gradId})`} strokeWidth="11" strokeLinecap="round" />
+      <g clipPath={`url(#${maskId})`}>
+        <path d={sPath} fill="none" stroke={bgColor} strokeWidth="20" strokeLinecap="round" />
+        <path d={yPath} fill="none" stroke={strokeColor} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </svg>
+  );
+}
+
+function Logo({ size = 'h-8 w-8', textSize = 'text-lg', dark = false, bgColor, showTagline = false }) {
+  return (
+    <div className="flex items-center gap-2">
+      <LogoMark
+        className={size}
+        strokeColor={dark ? '#ffffff' : '#0f172a'}
+        bgColor={bgColor ?? (dark ? '#0b1020' : '#ffffff')}
+      />
+      <div className="flex flex-col leading-none">
+        <span className={`font-bold ${textSize} ${dark ? 'text-white' : 'text-slate-900'}`}>
+          Yoda
+          <span className="bg-gradient-to-r from-cyan-400 to-violet-500 bg-clip-text text-transparent">
+            Sol
+          </span>
+        </span>
+        {showTagline && (
+          <span
+            className={`mt-0.5 text-[10px] font-semibold uppercase tracking-widest ${
+              dark ? 'text-slate-300' : 'text-slate-500'
+            }`}
+          >
+            Empowering Biotech to be Digital Ready
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ---------- Hero canvas background: binary rain + DNA helix + network nodes ----------
+function HeroCanvas() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = canvas.offsetWidth);
+    let height = (canvas.height = canvas.offsetHeight);
+    let raf;
+    let t = 0;
+
+    const binaryCount = Math.max(250, Math.floor((width * height) / 4500));
+    const binaryDrops = Array.from({ length: binaryCount }, () => ({
+      x: Math.random() * (width + height),
+      y: Math.random() * -(width + height),
+      speed: 0.5 + Math.random() * 1.1,
+      char: Math.random() > 0.5 ? '1' : '0',
+      flip: Math.random() * 200,
+    }));
+
+    const nodeCount = Math.max(18, Math.floor((width * height) / 60000));
+    const nodes = Array.from({ length: nodeCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+    }));
+
+    const handleResize = () => {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+    };
+    window.addEventListener('resize', handleResize);
+
+    const draw = () => {
+      t += 1;
+      ctx.clearRect(0, 0, width, height);
+
+      // binary rain
+      ctx.font = '14px monospace';
+      ctx.textBaseline = 'top';
+      binaryDrops.forEach((d, i) => {
+        d.x -= d.speed;
+        d.y += d.speed;
+        if (d.x < -20 || d.y > height + 20) {
+          d.x = width + Math.random() * 100;
+          d.y = -Math.random() * height;
+        }
+        if (t % Math.floor(d.flip + 60) === 0) {
+          d.char = Math.random() > 0.5 ? '1' : '0';
+        }
+        const alpha = 0.1 + 0.08 * Math.sin((t + i * 10) * 0.02);
+        ctx.fillStyle = `rgba(13, 148, 136, ${alpha})`;
+        ctx.fillText(d.char, d.x, d.y);
+      });
+
+      // network nodes
+      nodes.forEach((n) => {
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
+      });
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i];
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 160) {
+            ctx.strokeStyle = `rgba(99, 102, 241, ${0.18 * (1 - dist / 160)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      nodes.forEach((n) => {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(8, 145, 178, 0.6)';
+        ctx.fill();
+      });
+
+      // DNA double helix, right side
+      const helixX = width * 0.78;
+      const amplitude = Math.min(70, width * 0.06);
+      const waveLength = 70;
+      const helixHeight = height * 1.3;
+      const offset = (t * 0.6) % waveLength;
+
+      for (let y = -waveLength; y < helixHeight; y += 6) {
+        const phase = ((y + offset) / waveLength) * Math.PI * 2;
+        const x1 = helixX + Math.sin(phase) * amplitude;
+        const x2 = helixX + Math.sin(phase + Math.PI) * amplitude;
+        const yy = y % height < 0 ? (y % height) + height : y % height;
+
+        const depth1 = Math.cos(phase);
+        const depth2 = Math.cos(phase + Math.PI);
+
+        if (Math.round(y) % 24 === 0) {
+          ctx.strokeStyle = `rgba(124, 58, 237, ${0.2 + 0.15 * Math.max(depth1, depth2)})`;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(x1, yy);
+          ctx.lineTo(x2, yy);
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(x1, yy, 2.2 + depth1, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(8, 145, 178, ${0.45 + 0.3 * depth1})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(x2, yy, 2.2 + depth2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(124, 58, 237, ${0.45 + 0.3 * depth2})`;
+        ctx.fill();
+      }
+
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />;
+}
+
+// ---------- Fade-in-on-scroll wrapper ----------
+function Reveal({ children, className = '', delay = 0 }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-all duration-700 ease-out ${
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+function SectionHeading({ eyebrow, title, subtitle, dark = false }) {
+  return (
+    <div className="mx-auto mb-12 max-w-2xl text-center">
+      {eyebrow && (
+        <span className="mb-3 inline-block rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-cyan-700">
+          {eyebrow}
+        </span>
+      )}
+      <h2
+        className={`text-3xl font-bold sm:text-4xl ${
+          dark ? 'text-white' : 'text-slate-900'
+        }`}
+      >
+        {title}
+      </h2>
+      {subtitle && (
+        <p className={`mt-4 text-lg ${dark ? 'text-slate-200' : 'text-slate-600'}`}>
+          {subtitle}
+        </p>
+      )}
+    </div>
+  );
+}
+
+const expertise = [
+  {
+    icon: Workflow,
+    title: 'Digital Transformation & Data Strategy',
+    desc: 'Charting the path from legacy operations to a digitally-native organization built for scale.',
+  },
+  {
+    icon: BarChart3,
+    title: 'Data & Analytics Roadmap Implementation',
+    desc: 'Turning strategic vision into a phased, executable roadmap that delivers value early and often.',
+  },
+  {
+    icon: Code2,
+    title: 'Tools & Application Design/Development',
+    desc: 'Designing and building the custom tools and applications your science and operations actually need.',
+  },
+  {
+    icon: LayoutDashboard,
+    title: 'Decision Tools with Insightful Visualization',
+    desc: 'Translating complex datasets into clear, decision-ready dashboards your team will actually use.',
+  },
+  {
+    icon: ServerCog,
+    title: 'IT Infrastructure Design & Deployment',
+    desc: 'Resilient, secure, and scalable infrastructure that grows with your organization, not against it.',
+  },
+];
+
+const services = [
+  {
+    icon: Cpu,
+    title: 'Digitalization',
+    desc: 'Digital Strategy, IT Strategy & implementation, Agile Transformation, Operations Management.',
+  },
+  {
+    icon: Database,
+    title: 'Data & Analytics',
+    desc: 'Data Architecture, Data Engineering, Data Visualization, Data Science, Data Automation, ML & AI strategies.',
+  },
+  {
+    icon: FlaskConical,
+    title: 'Scientific Software Architecture',
+    desc: 'Architecture and implementation roadmaps purpose-built for scientific software and lab systems.',
+  },
+  {
+    icon: Handshake,
+    title: 'Partner Strategy',
+    desc: 'Connecting the right partners and vendors to help you achieve your organizational goals faster.',
+  },
+];
+
+const additionalServices = [
+  { icon: GitBranch, title: 'Lab of the Future / Lab in Cloud' },
+  { icon: Briefcase, title: 'Management Consultancy' },
+  { icon: Workflow, title: 'Business Transformation Strategy with Change Management' },
+];
+
+const founderTags = [
+  'Strategic Management',
+  'Solution Design',
+  'Clinical Trial Leadership',
+  'Sample Management',
+  'Regulated Data Transfer',
+  'Central & Esoteric Laboratory Testing',
+  'Process Improvement',
+  'Laboratory Operations',
+  'Business Continuity Planning',
+  'Computational Biology',
+];
+
+export default function App() {
+  const [form, setForm] = useState({ name: '', email: '', company: '', message: '' });
+  const [submitted, setSubmitted] = useState(false);
+
+  const updateField = useCallback(
+    (field) => (e) => {
+      setForm((prev) => ({ ...prev, [field]: e.target.value }));
+    },
+    []
+  );
+
+  const handleSubmit = () => {
+    if (!form.name || !form.email || !form.message) return;
+    const subject = encodeURIComponent(`New inquiry from ${form.name}${form.company ? ` (${form.company})` : ''}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company || '—'}\n\n${form.message}`
+    );
+    window.location.href = `mailto:yodasol@icloud.com?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+  };
+
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <div className="min-h-screen bg-white text-slate-900 antialiased">
+      {/* NAV */}
+      <header className="fixed top-0 z-50 w-full border-b border-slate-200 bg-white/80 backdrop-blur-md">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <Logo size="h-8 w-8" textSize="text-lg" bgColor="#ffffff" />
+          <div className="hidden gap-8 text-sm font-medium text-slate-600 sm:flex">
+            <button onClick={() => scrollTo('about')} className="transition hover:text-cyan-600">About</button>
+            <button onClick={() => scrollTo('expertise')} className="transition hover:text-cyan-600">Expertise</button>
+            <button onClick={() => scrollTo('services')} className="transition hover:text-cyan-600">Services</button>
+            <button onClick={() => scrollTo('founder')} className="transition hover:text-cyan-600">Founder</button>
+            <button onClick={() => scrollTo('contact')} className="transition hover:text-cyan-600">Contact</button>
+          </div>
+          <button
+            onClick={() => scrollTo('contact')}
+            className="rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:shadow-cyan-400/40"
+          >
+            Get in Touch
+          </button>
+        </nav>
+      </header>
+
+      {/* HERO */}
+      <section className="relative flex min-h-screen items-center overflow-hidden bg-gradient-to-br from-slate-50 via-cyan-50 to-violet-50">
+        <HeroCanvas />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-white via-white/60 to-white/20"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto max-w-5xl px-6 pt-24 text-center">
+          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-400/40 bg-violet-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-violet-700">
+            <Dna className="h-3.5 w-3.5" aria-hidden="true" />
+            Biotech &middot; Data &middot; AI
+          </span>
+          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-6xl">
+            Empowering Biotech Startups to be{' '}
+            <span className="bg-gradient-to-r from-cyan-600 via-teal-500 to-violet-600 bg-clip-text text-transparent">
+              Digital-Ready.
+            </span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 sm:text-xl">
+            We unleash the power of people through technology — turning data into decisions
+            in the age of machine learning and AI, so your science can move faster.
+          </p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <button
+              onClick={() => scrollTo('contact')}
+              className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-cyan-500/30 transition hover:scale-[1.03] hover:shadow-cyan-400/50"
+            >
+              Start Your Digital Journey
+              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
+            </button>
+            <button
+              onClick={() => scrollTo('services')}
+              className="rounded-full border border-slate-300 bg-white/70 px-7 py-3.5 text-base font-semibold text-slate-700 backdrop-blur transition hover:bg-white"
+            >
+              Explore Services
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="bg-white py-24">
+        <div className="mx-auto max-w-5xl px-6">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Our Story"
+              title="Decision-ready data is the new foundation of biotech."
+              subtitle="In the age of machine learning and AI, digital strategy is no longer a back-office function — it's integral to organizational success."
+            />
+          </Reveal>
+          <Reveal delay={100}>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-8 backdrop-blur-sm sm:p-10">
+              <p className="text-lg leading-relaxed text-slate-700">
+                Yoda Solutions was founded to handle the tedious IT and data challenges that
+                growing biotech startups inevitably face — freeing scientific teams to focus on
+                discovery, not infrastructure. We bring solutions to life through innovation, new
+                technologies, and unconventional thinking, with a solution-driven focus on building
+                sustainable, scalable IT and data foundations for both the short and long term.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* EXPERTISE */}
+      <section id="expertise" className="bg-slate-50 py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Expertise"
+              title="Where we create the most value"
+              subtitle="Five pillars of capability that bring data-driven clarity to complex scientific organizations."
+            />
+          </Reveal>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {expertise.map((item, i) => (
+              <Reveal key={item.title} delay={i * 80}>
+                <div className="group h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10">
+                  <div className="mb-4 inline-flex rounded-xl bg-gradient-to-br from-cyan-500/15 to-violet-500/15 p-3">
+                    <item.icon className="h-6 w-6 text-cyan-600" aria-hidden="true" />
+                  </div>
+                  <h3 className="mb-2 text-lg font-semibold text-slate-900">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-slate-600">{item.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section id="services" className="bg-white py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Services"
+              title="End-to-end support, built around your science"
+              subtitle="From strategy to implementation, we partner with you across the full digital lifecycle."
+            />
+          </Reveal>
+          <div className="grid gap-6 sm:grid-cols-2">
+            {services.map((s, i) => (
+              <Reveal key={s.title} delay={i * 80}>
+                <div className="h-full rounded-2xl border border-slate-200 bg-slate-50/80 p-7 shadow-sm transition hover:border-violet-400/50 hover:shadow-xl hover:shadow-violet-500/10">
+                  <div className="mb-4 inline-flex rounded-xl bg-gradient-to-br from-violet-500/15 to-cyan-500/15 p-3">
+                    <s.icon className="h-6 w-6 text-violet-600" aria-hidden="true" />
+                  </div>
+                  <h3 className="mb-2 text-xl font-semibold text-slate-900">{s.title}</h3>
+                  <p className="text-sm leading-relaxed text-slate-600">{s.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={300}>
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+              {additionalServices.map((s) => (
+                <div
+                  key={s.title}
+                  className="flex items-center gap-3 rounded-xl border border-slate-200 bg-gradient-to-r from-cyan-50 to-violet-50 px-5 py-4"
+                >
+                  <s.icon className="h-5 w-5 flex-shrink-0 text-teal-600" aria-hidden="true" />
+                  <span className="text-sm font-medium text-slate-700">{s.title}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* WHY NOW */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-violet-50 via-white to-cyan-50 py-24">
+        <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-violet-400/15 blur-3xl" aria-hidden="true" />
+        <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-cyan-400/15 blur-3xl" aria-hidden="true" />
+        <div className="relative mx-auto max-w-4xl px-6">
+          <Reveal>
+            <SectionHeading eyebrow="Why Now" title="The moment for biotech and IT to converge" />
+          </Reveal>
+          <Reveal delay={100}>
+            <div className="rounded-2xl border border-slate-200 bg-white/80 p-8 backdrop-blur-sm sm:p-10">
+              <p className="text-lg leading-relaxed text-slate-700">
+                The pandemic accelerated advances in both biotech and information technology,
+                creating a rare opportunity to combine machine learning and AI to solve some of
+                science's most complex problems.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                In its{' '}
+                <a
+                  href="https://www.mckinsey.com/industries/life-sciences/our-insights/whats-ahead-for-biotech-another-wave-or-low-tide"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-cyan-700 underline decoration-cyan-400/40 underline-offset-2 hover:text-cyan-600"
+                >
+                  McKinsey insight
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                , McKinsey identifies three keys to sustaining biotech's growth: building talent,
+                handling complexity, and improving commercial and development execution.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                Yoda Solutions is the partner that handles that complexity — so founders and
+                scientists can stay focused on the research that matters.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FOUNDER */}
+      <section id="founder" className="bg-slate-50 py-24">
+        <div className="mx-auto max-w-4xl px-6">
+          <Reveal>
+            <SectionHeading eyebrow="Leadership" title="About the Founder" />
+          </Reveal>
+          <Reveal delay={100}>
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
+              <p className="text-lg leading-relaxed text-slate-700">
+                A digital strategy and transformation leader with 25 years of experience building
+                digital strategy and driving technology adoption across academia, industry, and
+                federal R&amp;D organizations — working closely with scientists to deliver value
+                through insights.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-2">
+                {founderTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-cyan-400/30 bg-cyan-50 px-3.5 py-1.5 text-xs font-medium text-cyan-700"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* CONTACT / FOOTER */}
+      <section id="contact" className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-cyan-50 to-violet-50 py-24">
+        <div className="relative mx-auto max-w-3xl px-6">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Get Started"
+              title="Let's build your digital future."
+              subtitle="Tell us about your organization and we'll be in touch."
+            />
+          </Reveal>
+          <Reveal delay={100}>
+            <div className="rounded-2xl border border-slate-200 bg-white/90 p-8 shadow-sm backdrop-blur-sm sm:p-10">
+              {submitted ? (
+                <div className="flex flex-col items-center gap-3 py-8 text-center">
+                  <CheckCircle2 className="h-10 w-10 text-teal-600" aria-hidden="true" />
+                  <p className="text-lg font-semibold text-slate-900">Thanks for reaching out!</p>
+                  <p className="text-sm text-slate-600">
+                    We've received your message and will get back to you shortly.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-5">
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <label className="block">
+                      <span className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-700">
+                        <User className="h-4 w-4" aria-hidden="true" /> Name
+                      </span>
+                      <input
+                        type="text"
+                        value={form.name}
+                        onChange={updateField('name')}
+                        className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+                        placeholder="Jane Doe"
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-700">
+                        <Mail className="h-4 w-4" aria-hidden="true" /> Email
+                      </span>
+                      <input
+                        type="email"
+                        value={form.email}
+                        onChange={updateField('email')}
+                        className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+                        placeholder="jane@company.com"
+                      />
+                    </label>
+                  </div>
+                  <label className="block">
+                    <span className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-700">
+                      <Building2 className="h-4 w-4" aria-hidden="true" /> Company
+                    </span>
+                    <input
+                      type="text"
+                      value={form.company}
+                      onChange={updateField('company')}
+                      className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+                      placeholder="Your biotech startup"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-700">
+                      <MessageSquare className="h-4 w-4" aria-hidden="true" /> Message
+                    </span>
+                    <textarea
+                      rows={4}
+                      value={form.message}
+                      onChange={updateField('message')}
+                      className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+                      placeholder="Tell us about your digital and data challenges..."
+                    />
+                  </label>
+                  <button
+                    onClick={handleSubmit}
+                    className="w-full rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-cyan-500/30 transition hover:shadow-cyan-400/50"
+                  >
+                    Send Message
+                  </button>
+                </div>
+              )}
+            </div>
+          </Reveal>
+
+          <div className="mt-12 flex flex-col items-center gap-3 text-center text-sm text-slate-500">
+            <Logo size="h-9 w-9" textSize="text-xl" showTagline bgColor="#f0fdfa" />
+            <a
+              href="https://www.yodasol.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-cyan-700 hover:text-cyan-600"
+            >
+              www.yodasol.com
+            </a>
+            <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-400">
+              <Network className="h-3.5 w-3.5" aria-hidden="true" />
+              &copy; {new Date().getFullYear()} Yoda Solutions. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
