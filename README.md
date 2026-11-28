@@ -1,16 +1,36 @@
-# React + Vite
+# YodaSol — Yoda Solutions Marketing Site
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite + Tailwind v4 single-page marketing site for Yoda Solutions.
 
-Currently, two official plugins are available:
+## Dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build → dist/
+```
 
-## React Compiler
+## ⚠️ One-time Formspree setup (required for contact form emails to arrive)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The contact form posts to [Formspree](https://formspree.io) — a free, no-server form backend.
 
-## Expanding the ESLint configuration
+**Steps:**
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Go to [https://formspree.io](https://formspree.io) and sign up / log in.
+2. Click **New Form**, name it "YodaSol Contact", and set the destination email to **yodasol@icloud.com**.
+3. Copy the form ID from the endpoint URL shown (e.g. `xpwzabcd`).
+4. Open `src/App.jsx` and replace `YOUR_FORM_ID` on this line:
+   ```js
+   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+   ```
+5. Run `npm run build` and re-deploy `dist/` to the server.
+
+That's it — submissions will be delivered to yodasol@icloud.com with the submitter's email set as reply-to.
+
+## Deploy (MilesWeb FTP)
+
+```bash
+npm run build
+# Then upload the dist/ folder contents to the FTP root via:
+# host: 103.174.103.63  user: yodasol@vrevamp.com
+```

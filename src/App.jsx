@@ -345,25 +345,61 @@ const founderTags = [
   'Computational Biology',
 ];
 
+// TODO: replace YOUR_FORM_ID below with your Formspree form ID.
+// Sign up free at https://formspree.io, create a form, set the destination
+// email to yodasol@icloud.com, and paste the ID (e.g. "xpwzabcd") here.
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function App() {
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
 
   const updateField = useCallback(
     (field) => (e) => {
       setForm((prev) => ({ ...prev, [field]: e.target.value }));
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
     },
     []
   );
 
-  const handleSubmit = () => {
-    if (!form.name || !form.email || !form.message) return;
-    const subject = encodeURIComponent(`New inquiry from ${form.name}${form.company ? ` (${form.company})` : ''}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company || '—'}\n\n${form.message}`
-    );
-    window.location.href = `mailto:yodasol@icloud.com?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+  const validate = () => {
+    const e = {};
+    if (!form.name.trim()) e.name = 'Name is required.';
+    if (!form.email.trim()) e.email = 'Email is required.';
+    else if (!EMAIL_RE.test(form.email)) e.email = 'Enter a valid email address.';
+    if (!form.message.trim()) e.message = 'Message is required.';
+    return e;
+  };
+
+  const handleSubmit = async () => {
+    const e = validate();
+    if (Object.keys(e).length) { setErrors(e); return; }
+    setStatus('submitting');
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          company: form.company || '—',
+          message: form.message,
+          _replyto: form.email,
+          _subject: `New YodaSol inquiry from ${form.name}`,
+        }),
+      });
+      if (res.ok) {
+        setStatus('success');
+        setForm({ name: '', email: '', company: '', message: '' });
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
   };
 
   const scrollTo = (id) => {
@@ -591,81 +627,119 @@ export default function App() {
 
       {/* CONTACT / FOOTER */}
       <section id="contact" className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-cyan-50 to-violet-50 py-24">
+        <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-cyan-400/15 blur-3xl" aria-hidden="true" />
+        <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-violet-400/15 blur-3xl" aria-hidden="true" />
         <div className="relative mx-auto max-w-3xl px-6">
           <Reveal>
             <SectionHeading
               eyebrow="Get Started"
-              title="Let's build your digital future."
-              subtitle="Tell us about your organization and we'll be in touch."
+              title="Let's make your data work as hard as your science."
+              subtitle="Tell us about your organization — we'll be in touch within one business day."
             />
           </Reveal>
           <Reveal delay={100}>
-            <div className="rounded-2xl border border-slate-200 bg-white/90 p-8 shadow-sm backdrop-blur-sm sm:p-10">
-              {submitted ? (
-                <div className="flex flex-col items-center gap-3 py-8 text-center">
-                  <CheckCircle2 className="h-10 w-10 text-teal-600" aria-hidden="true" />
-                  <p className="text-lg font-semibold text-slate-900">Thanks for reaching out!</p>
-                  <p className="text-sm text-slate-600">
-                    We've received your message and will get back to you shortly.
-                  </p>
+            <div className="rounded-2xl border border-slate-200 bg-white/90 p-8 shadow-lg shadow-cyan-500/5 backdrop-blur-sm sm:p-10">
+              {status === 'success' ? (
+                <div className="flex flex-col items-center gap-3 py-10 text-center">
+                  <CheckCircle2 className="h-12 w-12 text-teal-500" aria-hidden="true" />
+                  <p className="text-xl font-semibold text-slate-900">Thanks — we'll be in touch shortly.</p>
+                  <p className="text-sm text-slate-500">Your message has been sent to the YodaSol team.</p>
+                  <button
+                    onClick={() => setStatus('idle')}
+                    className="mt-4 rounded-full border border-slate-300 px-5 py-2 text-sm font-medium text-slate-600 transition hover:border-cyan-400 hover:text-cyan-700"
+                  >
+                    Send another message
+                  </button>
                 </div>
               ) : (
                 <div className="space-y-5">
+                  {status === 'error' && (
+                    <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+                      Something went wrong — please try again or email us directly at{' '}
+                      <a href="mailto:yodasol@icloud.com" className="font-semibold underline">yodasol@icloud.com</a>.
+                    </div>
+                  )}
+
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <label className="block">
-                      <span className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-700">
-                        <User className="h-4 w-4" aria-hidden="true" /> Name
-                      </span>
+                    <div>
+                      <label htmlFor="cf-name" className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-700">
+                        <User className="h-4 w-4" aria-hidden="true" /> Name <span className="text-red-500">*</span>
+                      </label>
                       <input
+                        id="cf-name"
                         type="text"
                         value={form.name}
                         onChange={updateField('name')}
-                        className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+                        aria-invalid={!!errors.name}
+                        aria-describedby={errors.name ? 'err-name' : undefined}
+                        className={`w-full rounded-lg border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:ring-2 focus:ring-cyan-500/20 ${errors.name ? 'border-red-400 focus:border-red-400' : 'border-slate-300 focus:border-cyan-500/70'}`}
                         placeholder="Jane Doe"
                       />
-                    </label>
-                    <label className="block">
-                      <span className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-700">
-                        <Mail className="h-4 w-4" aria-hidden="true" /> Email
-                      </span>
+                      {errors.name && <p id="err-name" className="mt-1 text-xs text-red-600">{errors.name}</p>}
+                    </div>
+                    <div>
+                      <label htmlFor="cf-email" className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-700">
+                        <Mail className="h-4 w-4" aria-hidden="true" /> Email <span className="text-red-500">*</span>
+                      </label>
                       <input
+                        id="cf-email"
                         type="email"
                         value={form.email}
                         onChange={updateField('email')}
-                        className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+                        aria-invalid={!!errors.email}
+                        aria-describedby={errors.email ? 'err-email' : undefined}
+                        className={`w-full rounded-lg border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:ring-2 focus:ring-cyan-500/20 ${errors.email ? 'border-red-400 focus:border-red-400' : 'border-slate-300 focus:border-cyan-500/70'}`}
                         placeholder="jane@company.com"
                       />
-                    </label>
+                      {errors.email && <p id="err-email" className="mt-1 text-xs text-red-600">{errors.email}</p>}
+                    </div>
                   </div>
-                  <label className="block">
-                    <span className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-700">
-                      <Building2 className="h-4 w-4" aria-hidden="true" /> Company
-                    </span>
+
+                  <div>
+                    <label htmlFor="cf-company" className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-700">
+                      <Building2 className="h-4 w-4" aria-hidden="true" /> Company <span className="text-xs font-normal text-slate-400">(optional)</span>
+                    </label>
                     <input
+                      id="cf-company"
                       type="text"
                       value={form.company}
                       onChange={updateField('company')}
                       className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
                       placeholder="Your biotech startup"
                     />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-700">
-                      <MessageSquare className="h-4 w-4" aria-hidden="true" /> Message
-                    </span>
+                  </div>
+
+                  <div>
+                    <label htmlFor="cf-message" className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-700">
+                      <MessageSquare className="h-4 w-4" aria-hidden="true" /> Message <span className="text-red-500">*</span>
+                    </label>
                     <textarea
+                      id="cf-message"
                       rows={4}
                       value={form.message}
                       onChange={updateField('message')}
-                      className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20"
+                      aria-invalid={!!errors.message}
+                      aria-describedby={errors.message ? 'err-message' : undefined}
+                      className={`w-full rounded-lg border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:ring-2 focus:ring-cyan-500/20 ${errors.message ? 'border-red-400 focus:border-red-400' : 'border-slate-300 focus:border-cyan-500/70'}`}
                       placeholder="Tell us about your digital and data challenges..."
                     />
-                  </label>
+                    {errors.message && <p id="err-message" className="mt-1 text-xs text-red-600">{errors.message}</p>}
+                  </div>
+
                   <button
                     onClick={handleSubmit}
-                    className="w-full rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-cyan-500/30 transition hover:shadow-cyan-400/50"
+                    disabled={status === 'submitting'}
+                    className="group relative w-full overflow-hidden rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-cyan-500/30 transition hover:shadow-cyan-400/50 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    Send Message
+                    {status === 'submitting' ? (
+                      <span className="flex items-center justify-center gap-2">
+                        <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+                        </svg>
+                        Sending…
+                      </span>
+                    ) : "Let's Talk"}
                   </button>
                 </div>
               )}
