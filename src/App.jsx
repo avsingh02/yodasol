@@ -20,6 +20,13 @@ import {
   MessageSquare,
   ExternalLink,
   CheckCircle2,
+  Shield,
+  ClipboardList,
+  Users,
+  Microscope,
+  TrendingUp,
+  ShieldCheck,
+  Zap,
 } from 'lucide-react';
 
 // ---------- Logo: interlocked S-over-Y monogram ----------
@@ -72,7 +79,7 @@ function Logo({ size = 'h-8 w-8', textSize = 'text-lg', dark = false, bgColor, s
               dark ? 'text-slate-300' : 'text-slate-500'
             }`}
           >
-            Empowering Biotech to be Digital Ready
+            AI-Ready. Audit-Ready. Science-First.
           </span>
         )}
       </div>
@@ -275,44 +282,37 @@ function SectionHeading({ eyebrow, title, subtitle, dark = false }) {
   );
 }
 
-const expertise = [
+const band1Services = [
   {
-    icon: Workflow,
-    title: 'Digital Transformation & Data Strategy',
-    desc: 'Charting the path from legacy operations to a digitally-native organization built for scale.',
-  },
-  {
-    icon: BarChart3,
-    title: 'Data & Analytics Roadmap Implementation',
-    desc: 'Turning strategic vision into a phased, executable roadmap that delivers value early and often.',
-  },
-  {
-    icon: Code2,
-    title: 'Tools & Application Design/Development',
-    desc: 'Designing and building the custom tools and applications your science and operations actually need.',
-  },
-  {
-    icon: LayoutDashboard,
-    title: 'Decision Tools with Insightful Visualization',
-    desc: 'Translating complex datasets into clear, decision-ready dashboards your team will actually use.',
-  },
-  {
-    icon: ServerCog,
-    title: 'IT Infrastructure Design & Deployment',
-    desc: 'Resilient, secure, and scalable infrastructure that grows with your organization, not against it.',
-  },
-];
-
-const services = [
-  {
-    icon: Cpu,
-    title: 'Digitalization',
-    desc: 'Digital Strategy, IT Strategy & implementation, Agile Transformation, Operations Management.',
+    icon: ClipboardList,
+    title: 'AI Readiness & Governance Assessment',
+    tag: 'Most popular starting point',
+    desc: 'A structured diagnostic of your data estate, AI tooling, and governance posture — with a clear gap analysis and prioritized roadmap to get you audit-ready before regulators ask.',
   },
   {
     icon: Database,
-    title: 'Data & Analytics',
-    desc: 'Data Architecture, Data Engineering, Data Visualization, Data Science, Data Automation, ML & AI strategies.',
+    title: 'Data & AI Foundation Build',
+    tag: 'Build it right, once',
+    desc: 'Standing up the data infrastructure, pipelines, and documentation standards your AI initiatives require — structured for 21 CFR Part 11, GxP, and emerging AI governance frameworks.',
+  },
+  {
+    icon: Users,
+    title: 'Fractional Data & AI Governance Office',
+    tag: 'Ongoing engagement',
+    desc: 'Senior governance leadership, on demand. We embed as your fractional CDO or AI governance lead — writing policies, running vendor reviews, and keeping your AI strategy on track without the full-time cost.',
+  },
+];
+
+const band2Services = [
+  {
+    icon: Cpu,
+    title: 'Digitalization & IT Strategy',
+    desc: 'Digital strategy, IT implementation, Agile transformation, and operations management.',
+  },
+  {
+    icon: BarChart3,
+    title: 'Data & Analytics Engineering',
+    desc: 'Data architecture, engineering, visualization, data science, and ML/AI strategies.',
   },
   {
     icon: FlaskConical,
@@ -321,28 +321,78 @@ const services = [
   },
   {
     icon: Handshake,
-    title: 'Partner Strategy',
-    desc: 'Connecting the right partners and vendors to help you achieve your organizational goals faster.',
+    title: 'Partner & Vendor Strategy',
+    desc: 'Connecting the right partners and tools to help you achieve your goals faster.',
+  },
+  {
+    icon: GitBranch,
+    title: 'Lab of the Future / Lab in Cloud',
+    desc: 'Modernizing laboratory operations with connected, cloud-native infrastructure.',
+  },
+  {
+    icon: Workflow,
+    title: 'Business Transformation & Change Management',
+    desc: 'Structured programs to bring your team along as your organization evolves.',
   },
 ];
 
-const additionalServices = [
-  { icon: GitBranch, title: 'Lab of the Future / Lab in Cloud' },
-  { icon: Briefcase, title: 'Management Consultancy' },
-  { icon: Workflow, title: 'Business Transformation Strategy with Change Management' },
+const whoWeWorkWith = [
+  {
+    icon: Microscope,
+    title: 'Seed to Series B biotech, pharma, and diagnostics',
+    desc: 'The years when data integrity decisions become permanent — before the FDA ever knocks.',
+  },
+  {
+    icon: Users,
+    title: 'Teams of 15 to 80 people',
+    desc: "Big enough to need real infrastructure. Small enough that hiring a full data team doesn't make sense yet.",
+  },
+  {
+    icon: ClipboardList,
+    title: 'First IND, clinical trial, or fundraise',
+    desc: 'When data quality suddenly becomes non-negotiable and governance needs to exist yesterday.',
+  },
+  {
+    icon: Dna,
+    title: 'Founders and CSOs going AI-first',
+    desc: 'Deep scientific expertise, but navigating AI governance and data architecture for the first time.',
+  },
+];
+
+const whyYodaSol = [
+  {
+    icon: ShieldCheck,
+    title: 'Governance built in from day one',
+    desc: 'Not retrofitted after the FDA asks. We design for auditability from the first line of infrastructure.',
+  },
+  {
+    icon: Zap,
+    title: 'Fractional model',
+    desc: 'C-suite expertise without C-suite headcount. Senior leadership that scales with your stage.',
+  },
+  {
+    icon: Dna,
+    title: 'Scientific fluency',
+    desc: 'We speak both languages — bench science meets enterprise data architecture, in the same conversation.',
+  },
+  {
+    icon: TrendingUp,
+    title: 'No lock-in',
+    desc: 'Honest assessments, then right-fit tools. We recommend what works for you, not what pays us a referral.',
+  },
 ];
 
 const founderTags = [
-  'Strategic Management',
-  'Solution Design',
-  'Clinical Trial Leadership',
-  'Sample Management',
+  'AI Governance',
+  'Data Strategy',
+  'Regulatory Readiness',
+  'Digital Transformation',
+  'Clinical Trial Systems',
   'Regulated Data Transfer',
-  'Central & Esoteric Laboratory Testing',
-  'Process Improvement',
+  'Scientific Software',
   'Laboratory Operations',
-  'Business Continuity Planning',
   'Computational Biology',
+  'Process Improvement',
 ];
 
 // TODO: replace YOUR_FORM_ID below with your Formspree form ID.
@@ -414,7 +464,7 @@ export default function App() {
           <Logo size="h-8 w-8" textSize="text-lg" bgColor="#ffffff" />
           <div className="hidden gap-8 text-sm font-medium text-slate-600 sm:flex">
             <button onClick={() => scrollTo('about')} className="transition hover:text-cyan-600">About</button>
-            <button onClick={() => scrollTo('expertise')} className="transition hover:text-cyan-600">Expertise</button>
+            <button onClick={() => scrollTo('who-we-serve')} className="transition hover:text-cyan-600">Who We Serve</button>
             <button onClick={() => scrollTo('services')} className="transition hover:text-cyan-600">Services</button>
             <button onClick={() => scrollTo('founder')} className="transition hover:text-cyan-600">Founder</button>
             <button onClick={() => scrollTo('contact')} className="transition hover:text-cyan-600">Contact</button>
@@ -437,32 +487,36 @@ export default function App() {
         />
         <div className="relative z-10 mx-auto max-w-5xl px-6 pt-24 text-center">
           <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-400/40 bg-violet-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-violet-700">
-            <Dna className="h-3.5 w-3.5" aria-hidden="true" />
-            Biotech &middot; Data &middot; AI
+            <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+            Biotech &middot; AI Governance &middot; Data Foundations
           </span>
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-6xl">
-            Empowering Biotech Startups to be{' '}
+            We make your data{' '}
             <span className="bg-gradient-to-r from-cyan-600 via-teal-500 to-violet-600 bg-clip-text text-transparent">
-              Digital-Ready.
+              AI-ready
+            </span>{' '}
+            and your AI{' '}
+            <span className="bg-gradient-to-r from-violet-600 to-cyan-600 bg-clip-text text-transparent">
+              audit-ready.
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 sm:text-xl">
-            We unleash the power of people through technology — turning data into decisions
-            in the age of machine learning and AI, so your science can move faster.
+            Data foundations and AI governance for early-stage biotech, pharma, and diagnostics —
+            so you can adopt AI without betting the company on it.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <button
               onClick={() => scrollTo('contact')}
               className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-cyan-500/30 transition hover:scale-[1.03] hover:shadow-cyan-400/50"
             >
-              Start Your Digital Journey
+              Let's Talk
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
             </button>
             <button
               onClick={() => scrollTo('services')}
               className="rounded-full border border-slate-300 bg-white/70 px-7 py-3.5 text-base font-semibold text-slate-700 backdrop-blur transition hover:bg-white"
             >
-              Explore Services
+              See What We Do
             </button>
           </div>
         </div>
@@ -492,24 +546,24 @@ export default function App() {
         </div>
       </section>
 
-      {/* EXPERTISE */}
-      <section id="expertise" className="bg-slate-50 py-24">
+      {/* WHO WE WORK WITH */}
+      <section id="who-we-serve" className="bg-slate-50 py-24">
         <div className="mx-auto max-w-7xl px-6">
           <Reveal>
             <SectionHeading
-              eyebrow="Expertise"
-              title="Where we create the most value"
-              subtitle="Five pillars of capability that bring data-driven clarity to complex scientific organizations."
+              eyebrow="Who We Work With"
+              title="Built for the most demanding years of a biotech company's life."
+              subtitle="We specialize in the window between founding and scale — when the data decisions you make now become permanent."
             />
           </Reveal>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {expertise.map((item, i) => (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {whoWeWorkWith.map((item, i) => (
               <Reveal key={item.title} delay={i * 80}>
-                <div className="group h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10">
+                <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10">
                   <div className="mb-4 inline-flex rounded-xl bg-gradient-to-br from-cyan-500/15 to-violet-500/15 p-3">
                     <item.icon className="h-6 w-6 text-cyan-600" aria-hidden="true" />
                   </div>
-                  <h3 className="mb-2 text-lg font-semibold text-slate-900">{item.title}</h3>
+                  <h3 className="mb-2 text-base font-semibold text-slate-900">{item.title}</h3>
                   <p className="text-sm leading-relaxed text-slate-600">{item.desc}</p>
                 </div>
               </Reveal>
@@ -521,78 +575,84 @@ export default function App() {
       {/* SERVICES */}
       <section id="services" className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-6">
+
+          {/* Band 1 — Lead offering */}
           <Reveal>
             <SectionHeading
-              eyebrow="Services"
-              title="End-to-end support, built around your science"
-              subtitle="From strategy to implementation, we partner with you across the full digital lifecycle."
+              eyebrow="Our Lead Offering"
+              title="AI-Ready. Audit-Ready."
+              subtitle="Three engagements that build the governance foundation regulators and investors will expect — before they ask."
             />
           </Reveal>
-          <div className="grid gap-6 sm:grid-cols-2">
-            {services.map((s, i) => (
-              <Reveal key={s.title} delay={i * 80}>
-                <div className="h-full rounded-2xl border border-slate-200 bg-slate-50/80 p-7 shadow-sm transition hover:border-violet-400/50 hover:shadow-xl hover:shadow-violet-500/10">
-                  <div className="mb-4 inline-flex rounded-xl bg-gradient-to-br from-violet-500/15 to-cyan-500/15 p-3">
-                    <s.icon className="h-6 w-6 text-violet-600" aria-hidden="true" />
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 mb-20">
+            {band1Services.map((s, i) => (
+              <Reveal key={s.title} delay={i * 100}>
+                <div className="relative h-full rounded-2xl border border-cyan-300/60 bg-gradient-to-br from-cyan-50 to-violet-50 p-8 shadow-md transition hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-500/15">
+                  <span className="mb-5 inline-block rounded-full border border-cyan-500/30 bg-white px-3 py-1 text-xs font-semibold text-cyan-700">
+                    {s.tag}
+                  </span>
+                  <div className="mb-4 inline-flex rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 p-3">
+                    <s.icon className="h-7 w-7 text-cyan-700" aria-hidden="true" />
                   </div>
-                  <h3 className="mb-2 text-xl font-semibold text-slate-900">{s.title}</h3>
+                  <h3 className="mb-3 text-xl font-bold text-slate-900">{s.title}</h3>
                   <p className="text-sm leading-relaxed text-slate-600">{s.desc}</p>
                 </div>
               </Reveal>
             ))}
           </div>
 
-          <Reveal delay={300}>
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {additionalServices.map((s) => (
-                <div
-                  key={s.title}
-                  className="flex items-center gap-3 rounded-xl border border-slate-200 bg-gradient-to-r from-cyan-50 to-violet-50 px-5 py-4"
-                >
-                  <s.icon className="h-5 w-5 flex-shrink-0 text-teal-600" aria-hidden="true" />
-                  <span className="text-sm font-medium text-slate-700">{s.title}</span>
-                </div>
-              ))}
+          {/* Band 2 — Supporting capabilities */}
+          <Reveal>
+            <div className="mb-10 text-center">
+              <span className="mb-3 inline-block rounded-full border border-slate-300 bg-slate-100 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-slate-500">
+                Supporting Capabilities
+              </span>
+              <h3 className="text-2xl font-bold text-slate-800">
+                And we support the rest of your scientific computing needs.
+              </h3>
             </div>
           </Reveal>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {band2Services.map((s, i) => (
+              <Reveal key={s.title} delay={i * 60}>
+                <div className="h-full rounded-xl border border-slate-200 bg-slate-50/80 p-5 transition hover:border-violet-300/60 hover:shadow-md">
+                  <div className="mb-3 inline-flex rounded-lg bg-gradient-to-br from-violet-500/10 to-cyan-500/10 p-2.5">
+                    <s.icon className="h-5 w-5 text-violet-600" aria-hidden="true" />
+                  </div>
+                  <h4 className="mb-1.5 text-base font-semibold text-slate-900">{s.title}</h4>
+                  <p className="text-xs leading-relaxed text-slate-500">{s.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* WHY NOW */}
+      {/* WHY YODASOL */}
       <section className="relative overflow-hidden bg-gradient-to-br from-violet-50 via-white to-cyan-50 py-24">
         <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-violet-400/15 blur-3xl" aria-hidden="true" />
         <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-cyan-400/15 blur-3xl" aria-hidden="true" />
-        <div className="relative mx-auto max-w-4xl px-6">
+        <div className="relative mx-auto max-w-6xl px-6">
           <Reveal>
-            <SectionHeading eyebrow="Why Now" title="The moment for biotech and IT to converge" />
+            <SectionHeading
+              eyebrow="Why YodaSol"
+              title="A different kind of consultancy"
+              subtitle="We built YodaSol for founders who are tired of paying for frameworks they don't need and getting generalists who don't understand their science."
+            />
           </Reveal>
-          <Reveal delay={100}>
-            <div className="rounded-2xl border border-slate-200 bg-white/80 p-8 backdrop-blur-sm sm:p-10">
-              <p className="text-lg leading-relaxed text-slate-700">
-                The pandemic accelerated advances in both biotech and information technology,
-                creating a rare opportunity to combine machine learning and AI to solve some of
-                science's most complex problems.
-              </p>
-              <p className="mt-4 text-lg leading-relaxed text-slate-700">
-                In its{' '}
-                <a
-                  href="https://www.mckinsey.com/industries/life-sciences/our-insights/whats-ahead-for-biotech-another-wave-or-low-tide"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-cyan-700 underline decoration-cyan-400/40 underline-offset-2 hover:text-cyan-600"
-                >
-                  McKinsey insight
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-                , McKinsey identifies three keys to sustaining biotech's growth: building talent,
-                handling complexity, and improving commercial and development execution.
-              </p>
-              <p className="mt-4 text-lg leading-relaxed text-slate-700">
-                Yoda Solutions is the partner that handles that complexity — so founders and
-                scientists can stay focused on the research that matters.
-              </p>
-            </div>
-          </Reveal>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {whyYodaSol.map((item, i) => (
+              <Reveal key={item.title} delay={i * 80}>
+                <div className="h-full rounded-2xl border border-slate-200 bg-white/80 p-6 backdrop-blur-sm transition hover:border-cyan-400/50 hover:shadow-lg hover:shadow-cyan-500/10">
+                  <div className="mb-4 inline-flex rounded-xl bg-gradient-to-br from-cyan-500/15 to-violet-500/15 p-3">
+                    <item.icon className="h-6 w-6 text-cyan-700" aria-hidden="true" />
+                  </div>
+                  <h3 className="mb-2 text-base font-bold text-slate-900">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-slate-600">{item.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -605,10 +665,16 @@ export default function App() {
           <Reveal delay={100}>
             <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
               <p className="text-lg leading-relaxed text-slate-700">
-                A digital strategy and transformation leader with 25 years of experience building
-                digital strategy and driving technology adoption across academia, industry, and
-                federal R&amp;D organizations — working closely with scientists to deliver value
-                through insights.
+                As AI moves from experiment to infrastructure in biotech, the question is no longer
+                whether to adopt AI — it's whether your data can support it, and whether your
+                governance can survive an audit.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">
+                YodaSol was founded to answer both. With 25 years of experience building digital
+                strategy and driving technology adoption across academia, industry, and federal
+                R&amp;D — including hands-on work with regulated data, clinical trial systems, and
+                scientific software — we understand what it takes to build an AI-ready foundation
+                that holds up under regulatory scrutiny.
               </p>
               <div className="mt-8 flex flex-wrap gap-2">
                 {founderTags.map((tag) => (
