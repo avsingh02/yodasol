@@ -17,7 +17,7 @@ The contact form posts to [Formspree](https://formspree.io) — a free, no-serve
 **Steps:**
 
 1. Go to [https://formspree.io](https://formspree.io) and sign up / log in.
-2. Click **New Form**, name it "YodaSol Contact", and set the destination email to **yodasol@icloud.com**.
+2. Click **New Form**, name it "YodaSol Contact", and set the destination email to **info@yodasol.com**.
 3. Copy the form ID from the endpoint URL shown (e.g. `xpwzabcd`).
 4. Open `src/App.jsx` and replace `YOUR_FORM_ID` on this line:
    ```js
@@ -25,7 +25,7 @@ The contact form posts to [Formspree](https://formspree.io) — a free, no-serve
    ```
 5. Run `npm run build` and re-deploy `dist/` to the server.
 
-That's it — submissions will be delivered to yodasol@icloud.com with the submitter's email set as reply-to.
+That's it — submissions will be delivered to info@yodasol.com with the submitter's email set as reply-to.
 
 ## Deploy (MilesWeb FTP)
 

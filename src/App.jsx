@@ -299,7 +299,7 @@ const band1Services = [
     icon: Users,
     title: 'Fractional Data & AI Governance Office',
     tag: 'Ongoing engagement',
-    desc: 'Senior governance leadership, on demand. We embed as your fractional CDO or AI governance lead — writing policies, running vendor reviews, and keeping your AI strategy on track without the full-time cost.',
+    desc: 'Senior governance leadership, on demand. We embed as your fractional Data & AI Governance lead — writing policies, running vendor reviews, and keeping your AI strategy on track without the full-time cost.',
   },
 ];
 
@@ -397,7 +397,7 @@ const founderTags = [
 
 // TODO: replace YOUR_FORM_ID below with your Formspree form ID.
 // Sign up free at https://formspree.io, create a form, set the destination
-// email to yodasol@icloud.com, and paste the ID (e.g. "xpwzabcd") here.
+// email to info@yodasol.com, and paste the ID (e.g. "xpwzabcd") here.
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -722,7 +722,7 @@ export default function App() {
                   {status === 'error' && (
                     <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
                       Something went wrong — please try again or email us directly at{' '}
-                      <a href="mailto:yodasol@icloud.com" className="font-semibold underline">yodasol@icloud.com</a>.
+                      <a href="mailto:info@yodasol.com" className="font-semibold underline">info@yodasol.com</a>.
                     </div>
                   )}
 
