@@ -301,6 +301,12 @@ const band1Services = [
     tag: 'Ongoing engagement',
     desc: 'Senior governance leadership, on demand. We embed as your fractional Data & AI Governance lead — writing policies, running vendor reviews, and keeping your AI strategy on track without the full-time cost.',
   },
+  {
+    icon: TrendingUp,
+    title: 'AI Leadership Readiness',
+    tag: 'Before the handover',
+    desc: 'Most organizations encode the wrong intent before a single model goes live. We work with your leadership team to examine what your systems are actually being built to optimize — and close the gap between the intent in the room and the intent in the infrastructure.',
+  },
 ];
 
 const band2Services = [
@@ -583,7 +589,7 @@ export default function App() {
               subtitle="Three engagements that build the governance foundation regulators and investors will expect — before they ask."
             />
           </Reveal>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 mb-20">
+          <div className="grid gap-8 sm:grid-cols-2 mb-20">
             {band1Services.map((s, i) => (
               <Reveal key={s.title} delay={i * 100}>
                 <div className="relative h-full rounded-2xl border border-cyan-300/60 bg-gradient-to-br from-cyan-50 to-violet-50 p-8 shadow-md transition hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-500/15">
