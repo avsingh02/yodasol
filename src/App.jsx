@@ -395,10 +395,7 @@ const founderTags = [
   'Process Improvement',
 ];
 
-// TODO: replace YOUR_FORM_ID below with your Formspree form ID.
-// Sign up free at https://formspree.io, create a form, set the destination
-// email to info@yodasol.com, and paste the ID (e.g. "xpwzabcd") here.
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+const WEB3FORMS_KEY = '55afec23-dc31-4721-8aef-9ac17cbd15fa';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -429,19 +426,21 @@ export default function App() {
     if (Object.keys(e).length) { setErrors(e); return; }
     setStatus('submitting');
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
           name: form.name,
           email: form.email,
           company: form.company || '—',
           message: form.message,
-          _replyto: form.email,
-          _subject: `New YodaSol inquiry from ${form.name}`,
+          subject: `New YodaSol inquiry from ${form.name}`,
+          replyto: form.email,
         }),
       });
-      if (res.ok) {
+      const data = await res.json();
+      if (data.success) {
         setStatus('success');
         setForm({ name: '', email: '', company: '', message: '' });
       } else {
