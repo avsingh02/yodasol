@@ -401,7 +401,7 @@ const founderTags = [
   'Process Improvement',
 ];
 
-const WEB3FORMS_KEY = '55afec23-dc31-4721-8aef-9ac17cbd15fa';
+const WEB3FORMS_KEY = 'd04caf78-8ab1-4da0-b7f3-0262ec745b07';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
